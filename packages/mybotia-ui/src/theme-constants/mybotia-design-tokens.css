@@ -1,0 +1,404 @@
+/**
+ * MyBotIA Design System — Design Tokens
+ *
+ * Identité visuelle MyBotIA CRM
+ * Inspiré de : Linear, Notion, Vercel Dashboard, Raycast
+ *
+ * Palette :
+ *   Brand Violet   #6B46F5  (principal)
+ *   Brand Indigo   #4F35E8  (hover/actif)
+ *   Brand Cyan     #00C4CC  (accent secondaire)
+ *   Neutral Dark   #0F0F12  (dark bg)
+ *   Neutral Mid    #1A1A24  (dark surface)
+ *
+ * Typographie :
+ *   Display  : "Plus Jakarta Sans", Inter, system-ui
+ *   Body     : "Inter", system-ui
+ *   Mono     : "JetBrains Mono", monospace
+ *
+ * Créateur : G. Korzec / MyBotIA — mybotia.com
+ */
+
+/* ============================================================
+   Google Fonts — Plus Jakarta Sans + Inter
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   LIGHT THEME — MyBotIA Brand Override
+   ============================================================ */
+.light {
+  /* ---------- Typography ---------- */
+  --mybotia-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, system-ui, sans-serif;
+  --mybotia-font-body:    'Inter', -apple-system, system-ui, sans-serif;
+  --mybotia-font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* ---------- Brand Colors ---------- */
+  --mybotia-brand-50:    #F0EDFE;
+  --mybotia-brand-100:   #DDD6FD;
+  --mybotia-brand-200:   #BEB0FB;
+  --mybotia-brand-300:   #9C88F9;
+  --mybotia-brand-400:   #8066F7;
+  --mybotia-brand-500:   #6B46F5;   /* PRIMARY */
+  --mybotia-brand-600:   #5637D4;   /* HOVER */
+  --mybotia-brand-700:   #4228B3;
+  --mybotia-brand-800:   #301D8A;
+  --mybotia-brand-900:   #1E1161;
+  --mybotia-brand-950:   #120A40;
+
+  /* ---------- Accent Cyan ---------- */
+  --mybotia-cyan-400:    #22D3E3;
+  --mybotia-cyan-500:    #00C4CC;   /* SECONDARY ACCENT */
+  --mybotia-cyan-600:    #009BA5;
+
+  /* ---------- Semantic Colors ---------- */
+  --mybotia-color-primary:       var(--mybotia-brand-500);
+  --mybotia-color-primary-hover: var(--mybotia-brand-600);
+  --mybotia-color-primary-light: var(--mybotia-brand-100);
+  --mybotia-color-secondary:     var(--mybotia-cyan-500);
+  --mybotia-color-success:       #10B981;
+  --mybotia-color-warning:       #F59E0B;
+  --mybotia-color-danger:        #EF4444;
+  --mybotia-color-info:          #3B82F6;
+
+  /* ---------- Override accent (theme --t- vars) ---------- */
+  --t-accent-primary:    #6B46F5;
+  --t-accent-secondary:  #DDD6FD;
+  --t-accent-tertiary:   #EDE9FF;
+  --t-accent-quaternary: #F5F3FF;
+  --t-accent-accent3570: #5637D4;
+  --t-accent-accent4060: #5637D4;
+  --t-accent-accent1:    #FAFAFF;
+  --t-accent-accent2:    #F5F3FF;
+  --t-accent-accent3:    #EDE9FF;
+  --t-accent-accent4:    #E0D9FD;
+  --t-accent-accent5:    #C7BAFB;
+  --t-accent-accent6:    #A895F9;
+  --t-accent-accent7:    #8A70F7;
+  --t-accent-accent8:    #6B46F5;
+  --t-accent-accent9:    #5637D4;
+  --t-accent-accent10:   #4228B3;
+  --t-accent-accent11:   #3220A0;
+  --t-accent-accent12:   #1A1060;
+
+  /* ---------- Glassmorphism ---------- */
+  --mybotia-glass-bg:      rgba(255, 255, 255, 0.72);
+  --mybotia-glass-border:  rgba(107, 70, 245, 0.15);
+  --mybotia-glass-blur:    20px;
+  --mybotia-glass-shadow:  0 8px 32px rgba(107, 70, 245, 0.08),
+                            0 1px 0 rgba(255, 255, 255, 0.9) inset;
+
+  /* ---------- Shadows ---------- */
+  --mybotia-shadow-xs:   0 1px 2px rgba(15, 15, 25, 0.06);
+  --mybotia-shadow-sm:   0 2px 8px rgba(107, 70, 245, 0.08), 0 1px 3px rgba(15, 15, 25, 0.06);
+  --mybotia-shadow-md:   0 4px 16px rgba(107, 70, 245, 0.12), 0 2px 6px rgba(15, 15, 25, 0.08);
+  --mybotia-shadow-lg:   0 8px 32px rgba(107, 70, 245, 0.16), 0 4px 12px rgba(15, 15, 25, 0.10);
+  --mybotia-shadow-xl:   0 16px 48px rgba(107, 70, 245, 0.20), 0 8px 24px rgba(15, 15, 25, 0.12);
+  --mybotia-shadow-brand: 0 4px 24px rgba(107, 70, 245, 0.35);
+
+  /* ---------- Animations ---------- */
+  --mybotia-ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+  --mybotia-ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mybotia-ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --mybotia-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+
+  --mybotia-duration-instant: 75ms;
+  --mybotia-duration-fast:    150ms;
+  --mybotia-duration-normal:  250ms;
+  --mybotia-duration-slow:    400ms;
+
+  /* Micro-animation de fond (gradient animé pour cards actives) */
+  --mybotia-gradient-brand: linear-gradient(135deg, #6B46F5 0%, #4F35E8 50%, #00C4CC 100%);
+  --mybotia-gradient-brand-soft: linear-gradient(135deg, rgba(107, 70, 245, 0.08) 0%, rgba(0, 196, 204, 0.05) 100%);
+  --mybotia-gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F8F7FF 100%);
+
+  /* ---------- Border Radius ---------- */
+  --mybotia-radius-xs:   4px;
+  --mybotia-radius-sm:   6px;
+  --mybotia-radius-md:   10px;
+  --mybotia-radius-lg:   14px;
+  --mybotia-radius-xl:   20px;
+  --mybotia-radius-2xl:  28px;
+  --mybotia-radius-full: 9999px;
+
+  /* ---------- Sidebar & Layout ---------- */
+  --mybotia-sidebar-bg:       rgba(248, 247, 255, 0.95);
+  --mybotia-sidebar-border:   rgba(107, 70, 245, 0.10);
+  --mybotia-sidebar-width:    240px;
+  --mybotia-topbar-height:    52px;
+  --mybotia-topbar-bg:        rgba(255, 255, 255, 0.85);
+  --mybotia-topbar-blur:      12px;
+  --mybotia-content-bg:       #FAFAF8;
+}
+
+/* ============================================================
+   DARK THEME — MyBotIA Dark Mode
+   ============================================================ */
+.dark {
+  /* ---------- Brand (same hue, adapted brightness) ---------- */
+  --mybotia-brand-50:    #12093A;
+  --mybotia-brand-100:   #1E1161;
+  --mybotia-brand-200:   #2D1A90;
+  --mybotia-brand-300:   #4228B3;
+  --mybotia-brand-400:   #5637D4;
+  --mybotia-brand-500:   #7B5EF7;   /* PRIMARY DARK */
+  --mybotia-brand-600:   #9278F9;
+  --mybotia-brand-700:   #A896FA;
+  --mybotia-brand-800:   #C4B5FC;
+  --mybotia-brand-900:   #E0D9FD;
+
+  --mybotia-cyan-400:    #06B6D4;
+  --mybotia-cyan-500:    #22D3E3;   /* SECONDARY ACCENT DARK */
+  --mybotia-cyan-600:    #67E8F9;
+
+  /* ---------- Override accent (dark) ---------- */
+  --t-accent-primary:    #7B5EF7;
+  --t-accent-secondary:  #2D1A90;
+  --t-accent-tertiary:   #1E1161;
+  --t-accent-quaternary: #130B45;
+  --t-accent-accent3570: #9278F9;
+  --t-accent-accent4060: #9278F9;
+  --t-accent-accent1:    #0E0B2A;
+  --t-accent-accent2:    #130B45;
+  --t-accent-accent3:    #1E1161;
+  --t-accent-accent4:    #2D1A90;
+  --t-accent-accent5:    #3A22B8;
+  --t-accent-accent6:    #4F35E8;
+  --t-accent-accent7:    #6B46F5;
+  --t-accent-accent8:    #7B5EF7;
+  --t-accent-accent9:    #9278F9;
+  --t-accent-accent10:   #A896FA;
+  --t-accent-accent11:   #C4B5FC;
+  --t-accent-accent12:   #E0D9FD;
+
+  /* ---------- Semantic ---------- */
+  --mybotia-color-primary:       var(--mybotia-brand-500);
+  --mybotia-color-primary-hover: var(--mybotia-brand-600);
+  --mybotia-color-primary-light: var(--mybotia-brand-200);
+  --mybotia-color-secondary:     var(--mybotia-cyan-500);
+
+  /* ---------- Glassmorphism dark ---------- */
+  --mybotia-glass-bg:      rgba(26, 26, 36, 0.80);
+  --mybotia-glass-border:  rgba(123, 94, 247, 0.20);
+  --mybotia-glass-blur:    20px;
+  --mybotia-glass-shadow:  0 8px 32px rgba(0, 0, 0, 0.40),
+                            0 1px 0 rgba(255, 255, 255, 0.05) inset;
+
+  /* ---------- Shadows dark ---------- */
+  --mybotia-shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.30);
+  --mybotia-shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(123, 94, 247, 0.10);
+  --mybotia-shadow-md:   0 4px 16px rgba(0, 0, 0, 0.50), 0 2px 6px rgba(123, 94, 247, 0.15);
+  --mybotia-shadow-lg:   0 8px 32px rgba(0, 0, 0, 0.60), 0 4px 12px rgba(123, 94, 247, 0.20);
+  --mybotia-shadow-xl:   0 16px 48px rgba(0, 0, 0, 0.70), 0 8px 24px rgba(123, 94, 247, 0.25);
+  --mybotia-shadow-brand: 0 4px 24px rgba(123, 94, 247, 0.50);
+
+  /* ---------- Gradients dark ---------- */
+  --mybotia-gradient-brand: linear-gradient(135deg, #7B5EF7 0%, #5637D4 50%, #22D3E3 100%);
+  --mybotia-gradient-brand-soft: linear-gradient(135deg, rgba(123, 94, 247, 0.15) 0%, rgba(34, 211, 227, 0.08) 100%);
+  --mybotia-gradient-surface: linear-gradient(180deg, #1A1A24 0%, #16161F 100%);
+
+  /* ---------- Sidebar & Layout dark ---------- */
+  --mybotia-sidebar-bg:       rgba(15, 15, 22, 0.97);
+  --mybotia-sidebar-border:   rgba(123, 94, 247, 0.15);
+  --mybotia-content-bg:       #0F0F12;
+  --mybotia-topbar-bg:        rgba(15, 15, 22, 0.90);
+}
+
+/* ============================================================
+   GLOBAL — Typographie & Micro-animations
+   ============================================================ */
+
+/* Application globale de la police */
+body, :root {
+  font-family: var(--mybotia-font-body, 'Inter', system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings avec Plus Jakarta Sans */
+h1, h2, h3, h4, h5, h6,
+[data-testid*="heading"],
+.mybotia-heading {
+  font-family: var(--mybotia-font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Code / mono */
+code, pre, kbd, samp,
+[data-testid*="code"] {
+  font-family: var(--mybotia-font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.875em;
+}
+
+/* ---------- Transitions globales fluides ---------- */
+*,
+*::before,
+*::after {
+  transition-timing-function: var(--mybotia-ease-smooth, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* Liens et boutons — transitions rapides */
+a, button, [role="button"] {
+  transition-duration: var(--mybotia-duration-fast, 150ms);
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+}
+
+/* Cards et surfaces — transitions normales */
+.mybotia-card,
+[data-card],
+[class*="Card"],
+[class*="Panel"],
+[class*="Surface"] {
+  transition-duration: var(--mybotia-duration-normal, 250ms);
+  transition-property: box-shadow, background-color, border-color, transform;
+}
+
+/* Hover lift effect sur les cards */
+.mybotia-card:hover,
+[data-card]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mybotia-shadow-lg);
+}
+
+/* ---------- Scrollbar MyBotIA ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(107, 70, 245, 0.20);
+  border-radius: 3px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 70, 245, 0.40);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(123, 94, 247, 0.30);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 94, 247, 0.50);
+}
+
+/* ---------- Focus ring MyBotIA ---------- */
+:focus-visible {
+  outline: 2px solid var(--mybotia-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--mybotia-radius-sm);
+}
+
+/* ---------- Selection color ---------- */
+::selection {
+  background: rgba(107, 70, 245, 0.20);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(123, 94, 247, 0.30);
+}
+
+/* ---------- Loader / Skeleton ---------- */
+@keyframes mybotia-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.mybotia-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(107, 70, 245, 0.06) 25%,
+    rgba(107, 70, 245, 0.12) 50%,
+    rgba(107, 70, 245, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: mybotia-shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--mybotia-radius-sm);
+}
+
+/* ---------- Brand button style ---------- */
+.mybotia-btn-primary {
+  background: var(--mybotia-gradient-brand);
+  color: white;
+  border: none;
+  border-radius: var(--mybotia-radius-md);
+  padding: 8px 16px;
+  font-family: var(--mybotia-font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: var(--mybotia-shadow-brand);
+  transition: all var(--mybotia-duration-fast) var(--mybotia-ease-smooth);
+}
+
+.mybotia-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--mybotia-shadow-xl);
+  filter: brightness(1.05);
+}
+
+.mybotia-btn-primary:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* ---------- AI Chat panel ---------- */
+.mybotia-chat-panel {
+  background: var(--mybotia-glass-bg);
+  backdrop-filter: blur(var(--mybotia-glass-blur));
+  -webkit-backdrop-filter: blur(var(--mybotia-glass-blur));
+  border-left: 1px solid var(--mybotia-glass-border);
+  box-shadow: var(--mybotia-glass-shadow);
+}
+
+.mybotia-chat-message--agent {
+  background: var(--mybotia-gradient-brand-soft);
+  border: 1px solid var(--mybotia-glass-border);
+  border-radius: var(--mybotia-radius-lg);
+  border-bottom-left-radius: var(--mybotia-radius-xs);
+}
+
+.mybotia-chat-message--user {
+  background: var(--mybotia-color-primary);
+  color: white;
+  border-radius: var(--mybotia-radius-lg);
+  border-bottom-right-radius: var(--mybotia-radius-xs);
+}
+
+/* ---------- Agent avatar ---------- */
+.mybotia-agent-avatar {
+  background: var(--mybotia-gradient-brand);
+  border-radius: var(--mybotia-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-family: var(--mybotia-font-display);
+}
+
+/* ---------- Thinking / streaming indicator ---------- */
+@keyframes mybotia-thinking {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1); }
+}
+
+.mybotia-thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mybotia-color-primary);
+  animation: mybotia-thinking 1.2s ease-in-out infinite;
+}
+
+.mybotia-thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.mybotia-thinking-dot:nth-child(3) { animation-delay: 0.4s; }

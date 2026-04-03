@@ -1,0 +1,5 @@
+Contact: https://github.com/eddigit/mybotia-crm/issues/new
+Contact: security@mybotia.com
+Preferred-Languages: en
+Canonical: https://mybotia.com/.well-known/security.txt
+Policy: https://github.com/eddigit/mybotia-crm/security/policy

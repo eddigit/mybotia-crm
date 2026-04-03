@@ -1,0 +1,411 @@
+---
+title: البدء
+description: أنشئ أول تطبيق MyBotIA خلال دقائق.
+---
+
+<Warning>
+التطبيقات حاليًا في مرحلة الألفا. الميزة تعمل لكنها لا تزال قيد التطور.
+</Warning>
+
+تتيح لك التطبيقات توسيع MyBotIA باستخدام كائنات وحقول ووظائف منطقية ومهارات ذكاء اصطناعي ومكونات واجهة مستخدم مخصصة — جميعها تُدار ككود.
+
+## المتطلبات الأساسية
+
+قبل أن تبدأ، تأكّد من تثبيت ما يلي على جهازك:
+
+* **Node.js 24+** — [نزّل من هنا](https://nodejs.org/)
+* **Yarn 4** — يأتي مع Node.js عبر Corepack. قم بتمكينه عبر تشغيل `corepack enable`
+* **Docker** — [نزّل من هنا](https://www.docker.com/products/docker-desktop/). مطلوب لتشغيل مثيل محلي من MyBotIA. غير مطلوب إذا كان لديك خادم MyBotIA قيد التشغيل بالفعل.
+
+## الخطوة 1: إنشاء هيكل تطبيقك
+
+افتح الطرفية وشغّل:
+
+```bash filename="Terminal"
+npx create-mybotia-app@latest my-mybotia-app
+```
+
+سيُطلب منك إدخال اسم ووصف لتطبيقك. اضغط **Enter** لقبول الإعدادات الافتراضية.
+
+سيؤدي ذلك إلى إنشاء مجلد جديد باسم `my-mybotia-app` يحتوي على كل ما تحتاجه.
+
+<Note>
+أداة إنشاء الهيكل تدعم الأعلام التالية:
+
+* `--minimal` — إنشاء الهيكل للملفات الأساسية فقط، بدون أمثلة (افتراضي)
+* `--exhaustive` — إنشاء الهيكل لجميع كيانات الأمثلة
+* `--name <name>` — تعيين اسم التطبيق (يتخطى المطالبة)
+* `--display-name <displayName>` — تعيين اسم العرض (يتخطى المطالبة)
+* `--description <description>` — تعيين الوصف (يتخطى المطالبة)
+* `--skip-local-instance` — تخطي مطالبة إعداد الخادم المحلي
+</Note>
+
+## الخطوة 2: إعداد مثيل محلي من MyBotIA
+
+ستسأل أداة إنشاء الهيكل:
+
+> **هل ترغب في إعداد مثيل محلي من MyBotIA؟**
+
+* **اكتب `yes`** (موصى به) — سيؤدي ذلك إلى سحب صورة Docker `mybotia-app-dev` وبدء تشغيل خادم MyBotIA محلي على المنفذ `2020`. تأكّد من أن Docker قيد التشغيل قبل المتابعة.
+* **اكتب `no`** — اختر هذا إذا كان لديك خادم MyBotIA يعمل محليًا بالفعل.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/start-instance.png" alt="هل يجب بدء المثيل المحلي؟" />
+</div>
+
+## الخطوة 3: سجّل الدخول إلى مساحة العمل الخاصة بك
+
+بعد ذلك، ستُفتح نافذة متصفح تعرض صفحة تسجيل الدخول الخاصة بـ MyBotIA. سجّل الدخول باستخدام حساب العرض التوضيحي المُجهَّز مسبقًا:
+
+* **البريد الإلكتروني:** `tim@apple.dev`
+* **كلمة المرور:** `tim@apple.dev`
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/login.png" alt="شاشة تسجيل الدخول إلى MyBotIA" />
+</div>
+
+## الخطوة 4: تفويض التطبيق
+
+بعد تسجيل الدخول، ستظهر لك شاشة تفويض. يتيح هذا لتطبيقك التفاعل مع مساحة العمل الخاصة بك.
+
+انقر **Authorize** للمتابعة.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/authorize.png" alt="شاشة تفويض واجهة الأوامر (CLI) الخاصة بـ MyBotIA" />
+</div>
+
+بمجرد منح التفويض، ستؤكّد الطرفية أن كل شيء قد تم إعداده.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/scaffolded.png" alt="تم إنشاء هيكل التطبيق بنجاح" />
+</div>
+
+## الخطوة 5: ابدأ التطوير
+
+انتقل إلى مجلد تطبيقك الجديد وابدأ خادم التطوير:
+
+```bash filename="Terminal"
+cd my-mybotia-app
+yarn mybotia dev
+```
+
+يقوم هذا بمراقبة ملفات المصدر لديك، وإعادة البناء عند كل تغيير، ومزامنة تطبيقك تلقائيًا مع خادم MyBotIA المحلي. يفترض أن ترى لوحة حالة مباشرة في الطرفية.
+
+للحصول على مخرجات أكثر تفصيلاً (سجلات البناء، طلبات المزامنة، تتبعات الأخطاء)، استخدم العلم `--verbose`:
+
+```bash filename="Terminal"
+yarn mybotia dev --verbose
+```
+
+<Warning>
+وضع التطوير متاح فقط على مثيلات MyBotIA التي تعمل في وضع التطوير (`NODE_ENV=development`). المثيلات الإنتاجية ترفض طلبات مزامنة وضع التطوير. استخدم `yarn mybotia deploy` للنشر إلى خوادم الإنتاج — اطّلع على [نشر التطبيقات](/l/ar/developers/extend/apps/publishing) للتفاصيل.
+</Warning>
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/dev.jpg" alt="مخرجات الطرفية في وضع التطوير" />
+</div>
+
+## الخطوة 6: اعرض تطبيقك في MyBotIA
+
+افتح [http://localhost:2020/settings/applications#developer](http://localhost:2020/settings/applications#developer) في متصفحك. انتقل إلى **Settings > Apps** واختر علامة التبويب **Developer**. يُفترض أن ترى تطبيقك مُدرجًا تحت **Your Apps**:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-1.png" alt="قائمة &#x22;Your Apps&#x22; تعرض &#x22;My mybotia app&#x22;" />
+</div>
+
+انقر على **My mybotia app** لفتح **تسجيل التطبيق** الخاص به. التسجيل عبارة عن سجل على مستوى الخادم يصف تطبيقك — اسمه، والمعرّف الفريد، وبيانات اعتماد OAuth، والمصدر (محلي، npm، أو tarball). يُخزَّن على الخادم، وليس داخل أي مساحة عمل محددة. عند تثبيت تطبيق في مساحة عمل، ينشئ MyBotIA **تطبيقًا** بنطاق مساحة العمل يُشير مرة أخرى إلى هذا التسجيل. يمكن تثبيت تسجيل واحد عبر عدة مساحات عمل على الخادم نفسه.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-2.png" alt="تفاصيل تسجيل التطبيق" />
+</div>
+
+انقر **View installed app** لعرض التطبيق المثبّت. تعرض علامة التبويب **About** الإصدار الحالي وخيارات الإدارة:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-3.png" alt="التطبيق المثبّت — علامة تبويب About" />
+</div>
+
+انتقل إلى علامة التبويب **Content** لمشاهدة كل ما يقدمه تطبيقك — الكائنات، والحقول، ودوال المنطق، والوكلاء:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-4.png" alt="التطبيق المثبّت — علامة تبويب Content" />
+</div>
+
+أنت جاهز تمامًا! حرّر أي ملف في `src/` وسيتم التقاط التغييرات تلقائيًا.
+
+انتقل إلى [بناء التطبيقات](/l/ar/developers/extend/apps/building) للحصول على دليل مفصّل حول إنشاء الكائنات، ودوال المنطق، ومكونات الواجهة الأمامية، والمهارات، والمزيد.
+
+---
+
+## هيكل المشروع
+
+تولّد أداة إنشاء الهيكل بنية الملفات التالية (مُبيّنة بوضع `--exhaustive` الذي يتضمن أمثلة لكل نوع من الكيانات):
+
+```text filename="my-mybotia-app/"
+my-mybotia-app/
+  package.json
+  yarn.lock
+  .gitignore
+  .nvmrc
+  .yarnrc.yml
+  .yarn/
+    install-state.gz
+  .oxlintrc.json
+  tsconfig.json
+  tsconfig.spec.json                  # TypeScript config for tests
+  vitest.config.ts                    # Vitest test runner configuration
+  LLMS.md
+  README.md
+  .github/
+    └── workflows/
+        └── ci.yml                      # GitHub Actions CI workflow
+  public/                             # Public assets (images, fonts, etc.)
+  src/
+  ├── application-config.ts             # Required — main application configuration
+  ├── __tests__/
+  │   ├── setup-test.ts                   # Test setup (server health check, config)
+  │   └── app-install.integration-test.ts # Example integration test
+  ├── roles/
+  │   └── default-role.ts                 # Default role for logic functions
+  ├── objects/
+  │   └── example-object.ts               # Example custom object definition
+  ├── fields/
+  │   └── example-field.ts                # Example standalone field definition
+  ├── logic-functions/
+  │   ├── hello-world.ts                  # Example logic function
+  │   ├── create-hello-world-company.ts   # Example logic function using CoreApiClient
+  │   ├── pre-install.ts                  # Runs before installation
+  │   └── post-install.ts                 # Runs after installation
+  ├── front-components/
+  │   └── hello-world.tsx                 # Example front component
+  ├── page-layouts/
+  │   └── example-record-page-layout.ts   # Example page layout with front component
+  ├── views/
+  │   └── example-view.ts                 # Example saved view definition
+  ├── navigation-menu-items/
+  │   └── example-navigation-menu-item.ts # Example sidebar navigation link
+  ├── skills/
+  │   └── example-skill.ts                # Example AI agent skill definition
+  └── agents/
+      └── example-agent.ts                # Example AI agent definition
+```
+
+افتراضيًا (`--minimal`)، تُنشأ الملفات الأساسية فقط: `application-config.ts`، `roles/default-role.ts`، `logic-functions/pre-install.ts`، و`logic-functions/post-install.ts`. استخدم `--exhaustive` لتضمين جميع ملفات الأمثلة الموضّحة أعلاه.
+
+### الملفات الرئيسية
+
+| ملف / مجلد                   | الغرض                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `package.json`               | يصرّح باسم تطبيقك وإصداره واعتماداته. يتضمن نصًا برمجيًا باسم `mybotia` بحيث يمكنك تشغيل `yarn mybotia help` للاطلاع على جميع الأوامر. |
+| `src/application-config.ts`  | **مطلوب.** ملف الإعداد الرئيسي لتطبيقك.                                                                                              |
+| `src/roles/`                 | يعرِّف الأدوار التي تتحكم بما يمكن لدوال المنطق الوصول إليه.                                                                         |
+| `src/logic-functions/`       | دوال على جانب الخادم يتم تشغيلها عبر المسارات، وجداول cron، أو أحداث قاعدة البيانات.                                                 |
+| `src/front-components/`      | مكونات React تُعرَض داخل واجهة مستخدم MyBotIA.                                                                                        |
+| `src/objects/`               | تعريفات كائنات مخصّصة لتوسيع نموذج البيانات لديك.                                                                                    |
+| `src/fields/`                | حقول مخصّصة تُضاف إلى الكائنات الموجودة.                                                                                             |
+| `src/views/`                 | تكوينات العروض المحفوظة.                                                                                                             |
+| `src/navigation-menu-items/` | روابط مخصّصة في شريط التنقل الجانبي.                                                                                                 |
+| `src/skills/`                | مهارات توسّع قدرات وكلاء الذكاء الاصطناعي في MyBotIA.                                                                                 |
+| `src/agents/`                | وكلاء ذكاء اصطناعي مع موجهات مخصّصة.                                                                                                 |
+| `src/page-layouts/`          | تخطيطات صفحات مخصّصة لعرض السجلات.                                                                                                   |
+| `src/__tests__/`             | اختبارات تكامل (إعداد + اختبار مثال).                                                                                                |
+| `public/`                    | أصول ثابتة (صور، خطوط) تُقدَّم مع تطبيقك.                                                                                            |
+
+## إدارة الريموتات
+
+**الريموت** هو خادم MyBotIA يتصل به تطبيقك. أثناء الإعداد، تُنشئ أداة إنشاء الهيكل واحدًا لك تلقائيًا. يمكنك إضافة ريموتات أخرى أو التبديل بينها في أي وقت.
+
+```bash filename="Terminal"
+# Add a new remote (opens a browser for OAuth login)
+yarn mybotia remote add
+
+# Connect to a local MyBotIA server (auto-detects port 2020 or 3000)
+yarn mybotia remote add --local
+
+# Add a remote non-interactively (useful for CI)
+yarn mybotia remote add --api-url https://your-mybotia-server.com --api-key $MYBOTIA_API_KEY --as my-remote
+
+# List all configured remotes
+yarn mybotia remote list
+
+# Switch the active remote
+yarn mybotia remote switch <name>
+```
+
+تُخزَّن بيانات اعتمادك في `~/.mybotia/config.json`.
+
+## خادم التطوير المحلي (`yarn mybotia server`)
+
+يمكن لأداة سطر الأوامر (CLI) إدارة خادم MyBotIA محلي يعمل داخل Docker. هذا هو الخادم نفسه الذي يبدأ تلقائيًا عند إنشاء هيكل تطبيق باستخدام `create-mybotia-app`، لكن يمكنك أيضًا إدارته يدويًا.
+
+### بدء الخادم
+
+```bash filename="Terminal"
+yarn mybotia server start
+```
+
+سيؤدي ذلك إلى سحب صورة Docker `mybotiacrm/mybotia-app-dev:latest` (إن لم تكن موجودة بالفعل)، وإنشاء حاوية باسم `mybotia-app-dev`، وبدء تشغيلها على المنفذ **2020**. تنتظر أداة CLI حتى يجتاز الخادم فحص السلامة قبل الإنهاء.
+
+يتم إنشاء حجمين في Docker للاحتفاظ بالبيانات بين عمليات إعادة التشغيل:
+
+* `mybotia-app-dev-data` — قاعدة بيانات PostgreSQL
+* `mybotia-app-dev-storage` — تخزين ملفات
+
+إذا كان المنفذ 2020 مستخدمًا بالفعل، يمكنك البدء على منفذ مختلف:
+
+```bash filename="Terminal"
+yarn mybotia server start --port 3030
+```
+
+تقوم أداة CLI تلقائيًا بتهيئة قيم `NODE_PORT` و`SERVER_URL` الداخلية في الحاوية لتطابق المنفذ المختار، بحيث تعمل دوال المنطق وOAuth وكل الشبكات الداخلية الأخرى بشكل صحيح.
+
+بمجرد البدء، يُسجَّل الخادم تلقائيًا كـ `local` remote في إعدادات CLI لديك.
+
+### التحقق من حالة الخادم
+
+```bash filename="Terminal"
+yarn mybotia server status
+```
+
+يعرض ما إذا كان الخادم قيد التشغيل، وعنوان URL الخاص به، وبيانات اعتماد تسجيل الدخول الافتراضية (`tim@apple.dev` / `tim@apple.dev`).
+
+### عرض سجلات الخادم
+
+```bash filename="Terminal"
+yarn mybotia server logs
+```
+
+يبث سجلات الحاوية. استخدم `--lines` للتحكّم بعدد الأسطر الحديثة المراد عرضها:
+
+```bash filename="Terminal"
+yarn mybotia server logs --lines 100
+```
+
+### إيقاف الخادم
+
+```bash filename="Terminal"
+yarn mybotia server stop
+```
+
+يوقف الحاوية. تُحفَظ بياناتك في أحجام Docker — وستُستأنف الحالة مع عملية `start` التالية من حيث توقفت.
+
+### إعادة تعيين الخادم
+
+```bash filename="Terminal"
+yarn mybotia server reset
+```
+
+يزيل الحاوية **و** يحذف كلا حجمي Docker، ممّا يمحو جميع البيانات. ستنشئ عملية `start` التالية مثيلًا جديدًا من البداية.
+
+<Note>
+  يتطلّب الخادم أن يكون **Docker** قيد التشغيل. إذا ظهرت لك رسالة خطأ "Docker not running"، فتأكّد من تشغيل Docker Desktop (أو خادوم Docker).
+</Note>
+
+### مرجع الأوامر
+
+| أمر                                    | الوصف                                         |
+| -------------------------------------- | --------------------------------------------- |
+| `yarn mybotia server start`             | بدء الخادم المحلي (يسحب الصورة إذا لزم الأمر) |
+| `yarn mybotia server start --port 3030` | ابدأ على منفذ مخصّص                           |
+| `yarn mybotia server stop`              | إيقاف الخادم (مع الحفاظ على البيانات)         |
+| `yarn mybotia server status`            | عرض حالة الخادم، وعنوان URL، وبيانات الاعتماد |
+| `yarn mybotia server logs`              | بث سجلات الخادم                               |
+| `yarn mybotia server logs --lines 100`  | عرض آخر 100 سطر من السجلات                    |
+| `yarn mybotia server reset`             | حذف جميع البيانات والبدء من جديد              |
+
+## التكامل المستمر (CI) باستخدام GitHub Actions
+
+تولّد أداة إنشاء الهيكل سير عمل GitHub Actions جاهزًا للاستخدام في `.github/workflows/ci.yml`. يشغّل اختبارات التكامل لديك تلقائيًا عند كل دفع إلى `main` وعلى طلبات السحب.
+
+سير العمل:
+
+1. يجلب الشيفرة الخاصة بك
+2. يشغّل خادم MyBotIA مؤقتًا باستخدام الإجراء `eddigit/mybotia-crm/.github/actions/spawn-mybotia-docker-image`
+3. يثبّت الاعتمادات باستخدام `yarn install --immutable`
+4. يشغّل `yarn test` مع حقن `MYBOTIA_API_URL` و`MYBOTIA_API_KEY` من مخرجات الإجراء
+
+```yaml .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+
+env:
+  MYBOTIA_VERSION: latest
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Spawn MyBotIA instance
+        id: mybotia
+        uses: eddigit/mybotia-crm/.github/actions/spawn-mybotia-docker-image@main
+        with:
+          mybotia-version: ${{ env.MYBOTIA_VERSION }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Run integration tests
+        run: yarn test
+        env:
+          MYBOTIA_API_URL: ${{ steps.mybotia.outputs.server-url }}
+          MYBOTIA_API_KEY: ${{ steps.mybotia.outputs.access-token }}
+```
+
+لا تحتاج إلى تهيئة أي أسرار — إذ يبدأ إجراء `spawn-mybotia-docker-image` خادم MyBotIA عابرًا مباشرة في المشغّل ويُخرِج تفاصيل الاتصال. يتم توفير السر `GITHUB_TOKEN` تلقائيًا من قِبل GitHub.
+
+لتثبيت إصدار محدّد من MyBotIA بدلًا من `latest`، غيّر متغير البيئة `MYBOTIA_VERSION` في أعلى سير العمل.
+
+## إعداد يدوي (بدون المهيئ)
+
+إذا كنت تفضّل إعداد الأمور بنفسك بدلًا من استخدام `create-mybotia-app`، فيمكنك ذلك بخطوتين.
+
+**1. أضِف `mybotia-sdk` و`mybotia-client-sdk` كاعتمادات:**
+
+```bash filename="Terminal"
+yarn add mybotia-sdk mybotia-client-sdk
+```
+
+**2. أضِف نصًا برمجيًا باسم `mybotia` إلى `package.json` لديك:**
+
+```json filename="package.json"
+{
+  "scripts": {
+    "mybotia": "mybotia"
+  }
+}
+```
+
+يمكنك الآن تشغيل `yarn mybotia dev`، و`yarn mybotia help`، وجميع الأوامر الأخرى.
+
+<Note>
+لا تثبّت `mybotia-sdk` عالميًا. استخدمه دائمًا كاعتماد محلي للمشروع بحيث يتمكن كل مشروع من تثبيت إصداره الخاص.
+</Note>
+
+## استكشاف الأخطاء وإصلاحها
+
+إذا واجهت مشاكل:
+
+* تأكّد من أن **Docker قيد التشغيل** قبل تشغيل أداة إنشاء الهيكل مع مثيل محلي.
+* تأكّد من أنك تستخدم **Node.js 24+** (`node -v` للتحقق).
+* تأكّد من **تمكين Corepack** (`corepack enable`) حتى يتوفر Yarn 4.
+* جرّب حذف `node_modules` وتشغيل `yarn install` مرة أخرى إذا بدت الاعتمادات معطّلة.
+
+ما زلت عالقًا؟ اطلب المساعدة على [خادم MyBotIA على Discord](https://discord.com/channels/1130383047699738754/1130386664812982322).

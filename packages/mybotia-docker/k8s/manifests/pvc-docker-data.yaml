@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mybotiacrm-docker-data-pvc
+  namespace: mybotiacrm
+spec:
+  storageClassName: default
+  volumeName: mybotiacrm-docker-data-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100Mi

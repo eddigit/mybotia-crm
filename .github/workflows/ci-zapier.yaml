@@ -18,10 +18,10 @@ jobs:
     uses: ./.github/workflows/changed-files.yaml
     with:
       files: |
-        packages/twenty-zapier/**
-        packages/twenty-server/**
-        !packages/twenty-zapier/package.json
-        !packages/twenty-zapier/CHANGELOG.md
+        packages/mybotia-zapier/**
+        packages/mybotia-server/**
+        !packages/mybotia-zapier/package.json
+        !packages/mybotia-zapier/CHANGELOG.md
   server-setup:
     needs: changed-files-check
     if: needs.changed-files-check.outputs.any_changed == 'true'
@@ -52,34 +52,34 @@ jobs:
       - name: Install dependencies
         uses: ./.github/actions/yarn-install
 
-      - name: Build twenty-shared
-        run: npx nx build twenty-shared
+      - name: Build mybotia-shared
+        run: npx nx build mybotia-shared
 
       - name: Server / Write .env
-        run: npx nx reset:env:e2e-testing-server twenty-server
+        run: npx nx reset:env:e2e-testing-server mybotia-server
 
       - name: Server / Build
-        run: npx nx build twenty-server
+        run: npx nx build mybotia-server
 
       - name: Create and setup database
         run: |
           PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d postgres -c 'CREATE DATABASE "default";'
           PGPASSWORD=postgres psql -h localhost -p 5432 -U postgres -d postgres -c 'CREATE DATABASE "test";'
-          npx nx run twenty-server:database:reset
+          npx nx run mybotia-server:database:reset
 
       - name: Server / Start
         run: |
-          npx nx start twenty-server &
+          npx nx start mybotia-server &
           echo "Waiting for server to be ready..."
           timeout 60 bash -c 'until curl -s http://localhost:3000/health; do sleep 2; done'
 
       - name: Start worker
         run: |
-          npx nx run twenty-server:worker &
+          npx nx run mybotia-server:worker &
           echo "Worker started"
 
       - name: Zapier / Build
-        run: npx nx build twenty-zapier
+        run: npx nx build mybotia-zapier
 
       - name: Zapier / Run Tests
         uses: ./.github/actions/nx-affected
@@ -107,7 +107,7 @@ jobs:
       - name: Install dependencies
         uses: ./.github/actions/yarn-install
       - name: Build
-        run: npx nx build twenty-zapier
+        run: npx nx build mybotia-zapier
       - name: Run ${{ matrix.task }} task
         uses: ./.github/actions/nx-affected
         with:

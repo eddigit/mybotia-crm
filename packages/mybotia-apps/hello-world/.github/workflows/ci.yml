@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+
+env:
+  MYBOTIA_VERSION: latest
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Spawn MyBotIA instance
+        id: mybotia
+        uses: eddigit/mybotia-crm/.github/actions/spawn-mybotia-docker-image@main
+        with:
+          mybotia-version: ${{ env.MYBOTIA_VERSION }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Run integration tests
+        run: yarn test
+        env:
+          MYBOTIA_API_URL: ${{ steps.mybotia.outputs.server-url }}
+          MYBOTIA_API_KEY: ${{ steps.mybotia.outputs.access-token }}

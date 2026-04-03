@@ -1,0 +1,411 @@
+---
+title: Začínáme
+description: Vytvořte svou první aplikaci MyBotIA během několika minut.
+---
+
+<Warning>
+Aplikace jsou aktuálně v alfa fázi. Funkce funguje, ale stále se vyvíjí.
+</Warning>
+
+Aplikace vám umožňují rozšířit MyBotIA o vlastní objekty, pole, logické funkce, AI schopnosti a komponenty uživatelského rozhraní — vše je spravováno jako kód.
+
+## Předpoklady
+
+Než začnete, ujistěte se, že máte ve svém počítači nainstalováno následující:
+
+* **Node.js 24+** — [Stáhnout zde](https://nodejs.org/)
+* **Yarn 4** — Dodává se s Node.js prostřednictvím Corepacku. Povolte jej spuštěním `corepack enable`
+* **Docker** — [Stáhnout zde](https://www.docker.com/products/docker-desktop/). Nutné pro spuštění lokální instance MyBotIA. Není potřeba, pokud už máte spuštěný server MyBotIA.
+
+## Krok 1: Vytvořte kostru své aplikace
+
+Otevřete terminál a spusťte:
+
+```bash filename="Terminal"
+npx create-mybotia-app@latest my-mybotia-app
+```
+
+Budete vyzváni k zadání názvu a popisu své aplikace. Stisknutím **Enter** přijmete výchozí hodnoty.
+
+Tím se vytvoří nová složka s názvem `my-mybotia-app` se vším potřebným.
+
+<Note>
+Generátor kostry podporuje tyto přepínače:
+
+* `--minimal` — vygeneruje pouze nezbytné soubory, bez příkladů (výchozí)
+* `--exhaustive` — vygeneruje všechny ukázkové entity
+* `--name <name>` — nastaví název aplikace (přeskočí výzvu)
+* `--display-name <displayName>` — nastaví zobrazovaný název (přeskočí výzvu)
+* `--description <description>` — nastaví popis (přeskočí výzvu)
+* `--skip-local-instance` — přeskočí výzvu k nastavení lokálního serveru
+</Note>
+
+## Krok 2: Nastavte lokální instanci MyBotIA
+
+Generátor kostry se zeptá:
+
+> **Chcete nastavit lokální instanci MyBotIA?**
+
+* **Zadejte `yes`** (doporučeno) — Stáhne image Dockeru `mybotia-app-dev` a spustí lokální server MyBotIA na portu `2020`. Než budete pokračovat, ujistěte se, že Docker běží.
+* **Zadejte `no`** — Zvolte, pokud už máte lokálně spuštěný server MyBotIA.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/start-instance.png" alt="Spustit lokální instanci?" />
+</div>
+
+## Krok 3: Přihlaste se do svého pracovního prostoru
+
+Poté se otevře okno prohlížeče se stránkou přihlášení do MyBotIA. Přihlaste se předpřipraveným demo účtem:
+
+* **E-mail:** `tim@apple.dev`
+* **Heslo:** `tim@apple.dev`
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/login.png" alt="Přihlašovací obrazovka MyBotIA" />
+</div>
+
+## Krok 4: Autorizujte aplikaci
+
+Po přihlášení uvidíte autorizační obrazovku. Tím umožníte vaší aplikaci pracovat s vaším pracovním prostorem.
+
+Pokračujte kliknutím na **Authorize**.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/authorize.png" alt="Autorizační obrazovka MyBotIA CLI" />
+</div>
+
+Po autorizaci váš terminál potvrdí, že je vše nastaveno.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/scaffolded.png" alt="Aplikace byla úspěšně vygenerována" />
+</div>
+
+## Krok 5: Začněte vyvíjet
+
+Přejděte do nové složky aplikace a spusťte vývojový server:
+
+```bash filename="Terminal"
+cd my-mybotia-app
+yarn mybotia dev
+```
+
+Sleduje zdrojové soubory, při každé změně znovu sestaví a automaticky synchronizuje vaši aplikaci s lokálním serverem MyBotIA. V terminálu byste měli vidět panel se stavem v reálném čase.
+
+Pro podrobnější výstup (protokoly sestavení, požadavky na synchronizaci, stopy chyb) použijte přepínač `--verbose`:
+
+```bash filename="Terminal"
+yarn mybotia dev --verbose
+```
+
+<Warning>
+Vývojový režim je k dispozici pouze na instancích MyBotIA běžících v režimu development (`NODE_ENV=development`). Produkční instance odmítají požadavky na vývojovou synchronizaci. Pro nasazení na produkční servery použijte `yarn mybotia deploy` — podrobnosti viz [Publikování aplikací](/l/cs/developers/extend/apps/publishing).
+</Warning>
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/dev.jpg" alt="Výstup terminálu ve vývojovém režimu" />
+</div>
+
+## Krok 6: Zobrazte svou aplikaci v MyBotIA
+
+Otevřete ve svém prohlížeči [http://localhost:2020/settings/applications#developer](http://localhost:2020/settings/applications#developer). Přejděte do **Settings > Apps** a vyberte kartu **Developer**. Vaše aplikace by měla být uvedena v části **Your Apps**:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-1.png" alt="Seznam Your Apps zobrazující My mybotia app" />
+</div>
+
+Klikněte na **My mybotia app** a otevřete její **registraci aplikace**. Registrace je záznam na úrovni serveru, který popisuje vaši aplikaci — její název, jedinečný identifikátor, přihlašovací údaje OAuth a zdroj (lokální, npm nebo tarball). Existuje na serveru, ne uvnitř žádného konkrétního pracovního prostoru. Když nainstalujete aplikaci do pracovního prostoru, MyBotIA vytvoří **aplikaci** v rozsahu pracovního prostoru, která odkazuje zpět na tuto registraci. Jedna registrace může být nainstalována ve více pracovních prostorech na stejném serveru.
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-2.png" alt="Podrobnosti registrace aplikace" />
+</div>
+
+Klikněte na **View installed app**, abyste zobrazili nainstalovanou aplikaci. Karta **About** zobrazuje aktuální verzi a možnosti správy:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-3.png" alt="Nainstalovaná aplikace — karta About" />
+</div>
+
+Přepněte na kartu **Content**, abyste viděli vše, co vaše aplikace poskytuje — objekty, pole, logické funkce a agenty:
+
+<div style={{textAlign: 'center'}}>
+  <img src="/images/docs/developers/extends/apps/app-in-ui-4.png" alt="Nainstalovaná aplikace — karta Content" />
+</div>
+
+Vše je připraveno! Upravte libovolný soubor v `src/` a změny se automaticky projeví.
+
+Přejděte na [Tvorba aplikací](/l/cs/developers/extend/apps/building) pro podrobný průvodce vytvářením objektů, logických funkcí, frontendových komponent, dovedností a dalšího.
+
+---
+
+## Struktura projektu
+
+Generátor kostry vytvoří následující strukturu souborů (zobrazeno v režimu `--exhaustive`, který zahrnuje příklady pro každý typ entity):
+
+```text filename="my-mybotia-app/"
+my-mybotia-app/
+  package.json
+  yarn.lock
+  .gitignore
+  .nvmrc
+  .yarnrc.yml
+  .yarn/
+    install-state.gz
+  .oxlintrc.json
+  tsconfig.json
+  tsconfig.spec.json                  # TypeScript config for tests
+  vitest.config.ts                    # Vitest test runner configuration
+  LLMS.md
+  README.md
+  .github/
+    └── workflows/
+        └── ci.yml                      # GitHub Actions CI workflow
+  public/                             # Public assets (images, fonts, etc.)
+  src/
+  ├── application-config.ts             # Required — main application configuration
+  ├── __tests__/
+  │   ├── setup-test.ts                   # Test setup (server health check, config)
+  │   └── app-install.integration-test.ts # Example integration test
+  ├── roles/
+  │   └── default-role.ts                 # Default role for logic functions
+  ├── objects/
+  │   └── example-object.ts               # Example custom object definition
+  ├── fields/
+  │   └── example-field.ts                # Example standalone field definition
+  ├── logic-functions/
+  │   ├── hello-world.ts                  # Example logic function
+  │   ├── create-hello-world-company.ts   # Example logic function using CoreApiClient
+  │   ├── pre-install.ts                  # Runs before installation
+  │   └── post-install.ts                 # Runs after installation
+  ├── front-components/
+  │   └── hello-world.tsx                 # Example front component
+  ├── page-layouts/
+  │   └── example-record-page-layout.ts   # Example page layout with front component
+  ├── views/
+  │   └── example-view.ts                 # Example saved view definition
+  ├── navigation-menu-items/
+  │   └── example-navigation-menu-item.ts # Example sidebar navigation link
+  ├── skills/
+  │   └── example-skill.ts                # Example AI agent skill definition
+  └── agents/
+      └── example-agent.ts                # Example AI agent definition
+```
+
+Ve výchozím nastavení (`--minimal`) se vytvoří pouze základní soubory: `application-config.ts`, `roles/default-role.ts`, `logic-functions/pre-install.ts` a `logic-functions/post-install.ts`. Pro zahrnutí všech ukázkových souborů výše použijte `--exhaustive`.
+
+### Klíčové soubory
+
+| Soubor / Složka              | Účel                                                                                                                                            |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`               | Definuje název, verzi a závislosti vaší aplikace. Obsahuje skript `mybotia`, takže můžete spustit `yarn mybotia help` a zobrazit všechny příkazy. |
+| `src/application-config.ts`  | **Povinné.** Hlavní konfigurační soubor vaší aplikace.                                                                                          |
+| `src/roles/`                 | Definuje role, které určují, k čemu mají vaše logické funkce přístup.                                                                           |
+| `src/logic-functions/`       | Serverové funkce spouštěné trasami, plánovačem cron nebo událostmi databáze.                                                                    |
+| `src/front-components/`      | Komponenty Reactu, které se vykreslují uvnitř uživatelského rozhraní MyBotIA.                                                                    |
+| `src/objects/`               | Vlastní definice objektů pro rozšíření vašeho datového modelu.                                                                                  |
+| `src/fields/`                | Vlastní pole přidaná k existujícím objektům.                                                                                                    |
+| `src/views/`                 | Konfigurace uložených zobrazení.                                                                                                                |
+| `src/navigation-menu-items/` | Vlastní odkazy v postranní navigaci.                                                                                                            |
+| `src/skills/`                | Dovednosti, které rozšiřují možnosti AI agentů MyBotIA.                                                                                          |
+| `src/agents/`                | AI agenti s vlastními prompty.                                                                                                                  |
+| `src/page-layouts/`          | Vlastní rozvržení stránek pro zobrazení záznamů.                                                                                                |
+| `src/__tests__/`             | Integrační testy (nastavení + ukázkový test).                                                                                                   |
+| `public/`                    | Statická aktiva (obrázky, písma) poskytovaná s vaší aplikací.                                                                                   |
+
+## Správa vzdálených serverů
+
+**Remote** je server MyBotIA, ke kterému se vaše aplikace připojuje. Během nastavení jej generátor kostry automaticky vytvoří. Můžete kdykoli přidat další vzdálené servery nebo mezi nimi přepínat.
+
+```bash filename="Terminal"
+# Add a new remote (opens a browser for OAuth login)
+yarn mybotia remote add
+
+# Connect to a local MyBotIA server (auto-detects port 2020 or 3000)
+yarn mybotia remote add --local
+
+# Add a remote non-interactively (useful for CI)
+yarn mybotia remote add --api-url https://your-mybotia-server.com --api-key $MYBOTIA_API_KEY --as my-remote
+
+# List all configured remotes
+yarn mybotia remote list
+
+# Switch the active remote
+yarn mybotia remote switch <name>
+```
+
+Vaše přihlašovací údaje jsou uloženy v `~/.mybotia/config.json`.
+
+## Lokální vývojový server (`yarn mybotia server`)
+
+CLI může spravovat lokální server MyBotIA běžící v Dockeru. Jde o stejný server, který se spustí automaticky při vytvoření kostry aplikace pomocí `create-mybotia-app`, ale můžete jej spravovat i ručně.
+
+### Spuštění serveru
+
+```bash filename="Terminal"
+yarn mybotia server start
+```
+
+Stáhne image Dockeru `mybotiacrm/mybotia-app-dev:latest` (pokud již není k dispozici), vytvoří kontejner s názvem `mybotia-app-dev` a spustí jej na portu **2020**. CLI čeká, dokud server neprojde kontrolou stavu, než vrátí řízení.
+
+Vytvoří se dva svazky Dockeru pro zachování dat mezi restartováními:
+
+* `mybotia-app-dev-data` — databáze PostgreSQL
+* `mybotia-app-dev-storage` — úložiště souborů
+
+Pokud je port 2020 již používán, můžete spustit na jiném portu:
+
+```bash filename="Terminal"
+yarn mybotia server start --port 3030
+```
+
+CLI automaticky nakonfiguruje interní `NODE_PORT` a `SERVER_URL` kontejneru tak, aby odpovídaly zvolenému portu, takže logické funkce, OAuth a veškerá ostatní vnitřní síťová komunikace fungují správně.
+
+Po spuštění je server automaticky zaregistrován jako `local` remote ve vaší konfiguraci CLI.
+
+### Kontrola stavu serveru
+
+```bash filename="Terminal"
+yarn mybotia server status
+```
+
+Zobrazí, zda server běží, jeho URL a výchozí přihlašovací údaje (`tim@apple.dev` / `tim@apple.dev`).
+
+### Zobrazení protokolů serveru
+
+```bash filename="Terminal"
+yarn mybotia server logs
+```
+
+Streamuje protokoly kontejneru. Pomocí `--lines` ovládnete, kolik posledních řádků se má zobrazit:
+
+```bash filename="Terminal"
+yarn mybotia server logs --lines 100
+```
+
+### Zastavení serveru
+
+```bash filename="Terminal"
+yarn mybotia server stop
+```
+
+Zastaví kontejner. Vaše data jsou zachována ve svazcích Dockeru — další `start` naváže tam, kde jste skončili.
+
+### Resetování serveru
+
+```bash filename="Terminal"
+yarn mybotia server reset
+```
+
+Odstraní kontejner **a** smaže oba svazky Dockeru, čímž vymaže všechna data. Další `start` vytvoří čistou instanci.
+
+<Note>
+  Server vyžaduje, aby **Docker** běžel. Pokud vidíte chybu "Docker not running", ujistěte se, že je spuštěný Docker Desktop (nebo démon Dockeru).
+</Note>
+
+### Přehled příkazů
+
+| Příkaz                                 | Popis                                                  |
+| -------------------------------------- | ------------------------------------------------------ |
+| `yarn mybotia server start`             | Spustí lokální server (v případě potřeby stáhne image) |
+| `yarn mybotia server start --port 3030` | Spustí na vlastním portu                               |
+| `yarn mybotia server stop`              | Zastaví server (zachová data)                          |
+| `yarn mybotia server status`            | Zobrazí stav serveru, URL a přihlašovací údaje         |
+| `yarn mybotia server logs`              | Streamuje protokoly serveru                            |
+| `yarn mybotia server logs --lines 100`  | Zobrazí posledních 100 řádků logu                      |
+| `yarn mybotia server reset`             | Smaže všechna data a začne znovu                       |
+
+## CI s GitHub Actions
+
+Generátor kostry vytvoří připravený k použití workflow GitHub Actions v `.github/workflows/ci.yml`. Automaticky spouští integrační testy při každém pushi do `main` a u pull requestů.
+
+Workflow:
+
+1. Načte váš kód (checkout).
+2. Spustí dočasný server MyBotIA pomocí akce `eddigit/mybotia-crm/.github/actions/spawn-mybotia-docker-image`
+3. Nainstaluje závislosti pomocí `yarn install --immutable`
+4. Spustí `yarn test` s proměnnými `MYBOTIA_API_URL` a `MYBOTIA_API_KEY` vloženými z výstupů akce
+
+```yaml .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+
+env:
+  MYBOTIA_VERSION: latest
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Spawn MyBotIA instance
+        id: mybotia
+        uses: eddigit/mybotia-crm/.github/actions/spawn-mybotia-docker-image@main
+        with:
+          mybotia-version: ${{ env.MYBOTIA_VERSION }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'yarn'
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Run integration tests
+        run: yarn test
+        env:
+          MYBOTIA_API_URL: ${{ steps.mybotia.outputs.server-url }}
+          MYBOTIA_API_KEY: ${{ steps.mybotia.outputs.access-token }}
+```
+
+Není potřeba konfigurovat žádné secrets — akce `spawn-mybotia-docker-image` spustí efemérní server MyBotIA přímo v runneru a vypíše podrobnosti připojení. Secret `GITHUB_TOKEN` je poskytován GitHubem automaticky.
+
+Chcete-li připnout konkrétní verzi MyBotIA místo `latest`, změňte proměnnou prostředí `MYBOTIA_VERSION` na začátku workflow.
+
+## Ruční nastavení (bez scaffolderu)
+
+Pokud dáváte přednost vlastnímu nastavení místo použití `create-mybotia-app`, můžete to udělat ve dvou krocích.
+
+**1. Přidejte `mybotia-sdk` a `mybotia-client-sdk` jako závislosti:**
+
+```bash filename="Terminal"
+yarn add mybotia-sdk mybotia-client-sdk
+```
+
+**2. Přidejte skript `mybotia` do svého `package.json`:**
+
+```json filename="package.json"
+{
+  "scripts": {
+    "mybotia": "mybotia"
+  }
+}
+```
+
+Nyní můžete spouštět `yarn mybotia dev`, `yarn mybotia help` a všechny ostatní příkazy.
+
+<Note>
+Neinstalujte `mybotia-sdk` globálně. Vždy jej používejte jako lokální závislost projektu, aby si každý projekt mohl připnout svou vlastní verzi.
+</Note>
+
+## Řešení potíží
+
+Pokud narazíte na potíže:
+
+* Před spuštěním generátoru kostry s lokální instancí se ujistěte, že **Docker běží**.
+* Ujistěte se, že používáte **Node.js 24+** (ověříte příkazem `node -v`).
+* Ujistěte se, že je **Corepack povolen** (`corepack enable`), aby byl k dispozici Yarn 4.
+* Zkuste smazat `node_modules` a znovu spustit `yarn install`, pokud se zdají závislosti poškozené.
+
+Pořád se nedaří? Požádejte o pomoc na [Discordu MyBotIA](https://discord.com/channels/1130383047699738754/1130386664812982322).

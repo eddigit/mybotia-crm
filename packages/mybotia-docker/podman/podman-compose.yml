@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  db:
+    container_name: mybotia-db
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mybotia
+      POSTGRES_USER: mybotia
+      POSTGRES_PASSWORD: ${PG_DATABASE_PASSWORD}
+    volumes:
+      - mybotia-db-data:/var/lib/postgresql/data:Z
+
+  redis:
+    container_name: mybotia-redis
+    image: redis:latest
+    command: ["--maxmemory-policy", "noeviction"]
+    volumes:
+      - mybotia-redis-data:/data:Z
+
+  server:
+    container_name: mybotia-server
+    image: mybotiacrm/mybotia:latest
+    environment:
+      NODE_PORT: "3000"
+      SERVER_URL: ${SERVER_URL}
+      PG_DATABASE_URL: "postgresql://mybotia:${PG_DATABASE_PASSWORD}@mybotia-db:5432/mybotia"
+      REDIS_URL: "redis://mybotia-redis:6379"
+      APP_SECRET: ${APP_SECRET}
+      NODE_ENV: production
+      LOG_LEVEL: info
+    volumes:
+      - mybotia-server-data:/app/docker-data:Z
+    ports:
+      - 127.0.0.1:8080:3000
+
+  worker:
+    container_name: mybotia-worker
+    image: mybotiacrm/mybotia:latest
+    command: yarn worker:prod
+    environment:
+      SERVER_URL: ${SERVER_URL}
+      PG_DATABASE_URL: "postgresql://mybotia:${PG_DATABASE_PASSWORD}@mybotia-db:5432/mybotia"
+      REDIS_URL: "redis://mybotia-redis:6379"
+      APP_SECRET: ${APP_SECRET}
+      DISABLE_DB_MIGRATIONS: "true"
+      NODE_ENV: production
+      LOG_LEVEL: info
+    volumes:
+      - mybotia-server-data:/app/docker-data:Z
+    init: true
+
+volumes:
+  mybotia-db-data:
+  mybotia-server-data:
+  mybotia-redis-data:
