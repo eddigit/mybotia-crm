@@ -1,6 +1,6 @@
 import { relative } from 'path';
-import { type Manifest, OUTPUT_DIR } from 'twenty-shared/application';
-import { FileFolder } from 'twenty-shared/types';
+import { type Manifest, OUTPUT_DIR } from 'mybotia-shared/application';
+import { FileFolder } from 'mybotia-shared/types';
 
 import type { EntityFilePaths } from '@/cli/utilities/build/manifest/manifest-extract-config';
 

@@ -1,7 +1,7 @@
 import path, { relative } from 'path';
 import chokidar, { type FSWatcher } from 'chokidar';
 import { type EventName } from 'chokidar/handler.js';
-import { ASSETS_DIR } from 'twenty-shared/application';
+import { ASSETS_DIR } from 'mybotia-shared/application';
 
 export type ManifestWatcherOptions = {
   appPath: string;
@@ -9,7 +9,7 @@ export type ManifestWatcherOptions = {
   verbose?: boolean;
 };
 
-const IGNORED_DIRECTORY_NAMES = new Set(['node_modules', 'dist', '.twenty']);
+const IGNORED_DIRECTORY_NAMES = new Set(['node_modules', 'dist', '.mybotia']);
 
 export class ManifestWatcher {
   private appPath: string;

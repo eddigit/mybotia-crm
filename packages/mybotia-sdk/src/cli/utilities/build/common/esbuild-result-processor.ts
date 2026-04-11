@@ -3,9 +3,9 @@ import type * as esbuild from 'esbuild';
 import { readFile } from 'node:fs/promises';
 import path from 'path';
 import { type OnFileBuiltCallback } from '@/cli/utilities/build/common/restartable-watcher-interface';
-import { type FileFolder } from 'twenty-shared/types';
+import { type FileFolder } from 'mybotia-shared/types';
 
-const SDK_CLIENT_IMPORT_PREFIX = 'twenty-client-sdk';
+const SDK_CLIENT_IMPORT_PREFIX = 'mybotia-client-sdk';
 
 export type ProcessEsbuildResultParams = {
   result: esbuild.BuildResult;

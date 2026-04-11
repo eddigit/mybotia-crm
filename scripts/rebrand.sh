@@ -48,7 +48,12 @@ EXCLUDE_DIRS=(
   "node_modules"
   ".yarn"
   "dist"
-  "build"
+  # NOTE: do NOT add "build" here. --exclude-dir=build matches ANY directory
+  # named "build", including source code paths like
+  # packages/mybotia-sdk/src/cli/utilities/build/ which contain the SDK's
+  # build-time CLI logic (not compiled artifacts). Excluding that tree caused
+  # 45 orphan twenty-shared/* imports to silently survive the first rebrand.
+  # Ensure local mybotia-front/build artifacts are cleaned before running.
   ".next"
   "coverage"
   ".turbo"
@@ -57,7 +62,7 @@ EXCLUDE_DIRS=(
 
 # Construire les args d'exclusion pour find et grep/ripgrep
 FIND_EXCL=""
-GREP_EXCL="--exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.yarn --exclude-dir=dist --exclude-dir=build --exclude-dir=.next --exclude-dir=coverage --exclude-dir=.turbo --exclude-dir=.nx"
+GREP_EXCL="--exclude-dir=.git --exclude-dir=node_modules --exclude-dir=.yarn --exclude-dir=dist --exclude-dir=.next --exclude-dir=coverage --exclude-dir=.turbo --exclude-dir=.nx"
 
 for dir in "${EXCLUDE_DIRS[@]}"; do
   FIND_EXCL="$FIND_EXCL -not -path '*/$dir/*' -not -name '$dir'"

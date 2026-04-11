@@ -1,6 +1,6 @@
-import { type FieldManifest, type Manifest } from 'twenty-shared/application';
-import { FieldMetadataType, RelationType } from 'twenty-shared/types';
-import { isNonEmptyArray } from 'twenty-shared/utils';
+import { type FieldManifest, type Manifest } from 'mybotia-shared/application';
+import { FieldMetadataType, RelationType } from 'mybotia-shared/types';
+import { isNonEmptyArray } from 'mybotia-shared/utils';
 
 const RELATION_FIELD_TYPES: string[] = [
   FieldMetadataType.RELATION,

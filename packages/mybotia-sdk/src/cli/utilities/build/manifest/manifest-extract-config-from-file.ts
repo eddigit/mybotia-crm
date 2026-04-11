@@ -6,12 +6,12 @@ import { createRequire } from 'module';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import os from 'os';
 import path from 'path';
-import { isDefined, isPlainObject } from 'twenty-shared/utils';
+import { isDefined, isPlainObject } from 'mybotia-shared/utils';
 
 const MANIFEST_MOCK_MODULES = [
-  'twenty-sdk/ui',
-  'twenty-client-sdk/core',
-  'twenty-client-sdk/metadata',
+  'mybotia-sdk/ui',
+  'mybotia-client-sdk/core',
+  'mybotia-client-sdk/metadata',
 ];
 
 const manifestMockPlugin: esbuild.Plugin = {
@@ -86,7 +86,7 @@ const loadModule = async ({
 
   const code = result.outputFiles[0].text;
 
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), 'twenty-manifest-'));
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), 'mybotia-manifest-'));
   const tempFile = path.join(tempDir, 'module.cjs');
 
   try {

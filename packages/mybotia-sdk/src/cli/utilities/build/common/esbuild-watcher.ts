@@ -11,12 +11,12 @@ import {
 import { createTypecheckPlugin } from '@/cli/utilities/build/common/typecheck-plugin';
 import * as esbuild from 'esbuild';
 import path from 'path';
-import { NODE_ESM_CJS_BANNER, OUTPUT_DIR } from 'twenty-shared/application';
-import { FileFolder } from 'twenty-shared/types';
+import { NODE_ESM_CJS_BANNER, OUTPUT_DIR } from 'mybotia-shared/application';
+import { FileFolder } from 'mybotia-shared/types';
 
 export const LOGIC_FUNCTION_EXTERNAL_MODULES: string[] = [
-  'twenty-client-sdk/core',
-  'twenty-client-sdk/metadata',
+  'mybotia-client-sdk/core',
+  'mybotia-client-sdk/metadata',
   'path',
   'fs',
   'crypto',

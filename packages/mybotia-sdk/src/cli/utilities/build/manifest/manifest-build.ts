@@ -34,15 +34,15 @@ import {
   type RoleManifest,
   type SkillManifest,
   type ViewManifest,
-} from 'twenty-shared/application';
-import { getInputSchemaFromSourceCode } from 'twenty-shared/logic-function';
-import { assertUnreachable } from 'twenty-shared/utils';
+} from 'mybotia-shared/application';
+import { getInputSchemaFromSourceCode } from 'mybotia-shared/logic-function';
+import { assertUnreachable } from 'mybotia-shared/utils';
 
 const loadSources = async (appPath: string): Promise<string[]> => {
   return await glob(['**/*.ts', '**/*.tsx'], {
     cwd: appPath,
     absolute: true,
-    ignore: ['**/node_modules/**', '**/*.d.ts', '**/dist/**', '**/.twenty/**'],
+    ignore: ['**/node_modules/**', '**/*.d.ts', '**/dist/**', '**/.mybotia/**'],
     onlyFiles: true,
   });
 };
