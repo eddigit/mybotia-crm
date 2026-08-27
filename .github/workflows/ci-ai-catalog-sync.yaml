@@ -16,6 +16,14 @@ jobs:
     env:
       NODE_OPTIONS: '--max-old-space-size=4096'
     steps:
+      - name: Get Bitwarden secrets
+        uses: bitwarden/sm-action@v2
+        with:
+          access_token: ${{ secrets.BW_ACCESS_TOKEN }}
+          base_url: https://vault.bitwarden.com
+          secrets: |
+            df02cf3d-1508-4847-9d6b-b4b300a9d7a8 > MYBOTIA_INFRA_TOKEN
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -63,6 +71,6 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/repository-dispatch@v2
         with:
-          token: ${{ secrets.MYBOTIA_INFRA_TOKEN }}
+          token: ${{ env.MYBOTIA_INFRA_TOKEN }}
           repository: eddigit/mybotia-crm-infra
           event-type: automated-pr-ready
