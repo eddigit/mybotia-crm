@@ -13,10 +13,18 @@ jobs:
     timeout-minutes: 3
     runs-on: ubuntu-latest
     steps:
+      - name: Get Bitwarden secrets
+        uses: bitwarden/sm-action@v2
+        with:
+          access_token: ${{ secrets.BW_ACCESS_TOKEN }}
+          base_url: https://vault.bitwarden.com
+          secrets: |
+            df02cf3d-1508-4847-9d6b-b4b300a9d7a8 > MYBOTIA_INFRA_TOKEN
+
       - name: Repository Dispatch
         uses: peter-evans/repository-dispatch@v2
         with:
-          token: ${{ secrets.MYBOTIA_INFRA_TOKEN }}
+          token: ${{ env.MYBOTIA_INFRA_TOKEN }}
           repository: eddigit/mybotia-crm-infra
           event-type: auto-deploy-main
           client-payload: '{"github": ${{ toJson(github) }}}' # Passes the entire github context to the downstream workflow
